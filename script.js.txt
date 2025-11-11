@@ -1,0 +1,28 @@
+script.js
+javascript
+document.getElementById('videoForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    
+    const prompt = document.getElementById('prompt').value;
+    const status = document.getElementById('status');
+    const videoPlayer = document.getElementById('videoPlayer');
+    
+    status.textContent = 'Generating video... Please wait.';
+    videoPlayer.style.display = 'none';
+    
+    // Mock API call (replace with real API, e.g., fetch to OpenAI Sora endpoint)
+    try {
+        // Simulate delay for generation
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        
+        // For demo, use a placeholder video URL (replace with actual generated video URL)
+        const videoUrl = 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'; // Placeholder
+        
+        videoPlayer.src = videoUrl;
+        videoPlayer.style.display = 'block';
+        status.textContent = 'Video generated successfully!';
+    } catch (error) {
+        status.textContent = 'Error generating video. Please try again.';
+        console.error(error);
+    }
+});
